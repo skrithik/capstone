@@ -38,16 +38,43 @@ const Dashboard = () => {
 
     const doc = new jsPDF();
 
-    doc.text("User Profile", 20, 20);
-    doc.text(`Name: ${user.name}`, 20, 30);
-    doc.text(`Email: ${user.email}`, 20, 40);
-    doc.text(
-      `Generated At: ${new Date().toLocaleString()}`,
-      20,
-      50
-    );
+    const img = new Image();
+    img.src = "/logo.png";
 
-    doc.save("profile.pdf");
+    img.onload = () => {
+
+      // Logo
+      doc.addImage(img, "PNG", 10, 10, 25, 25);
+
+      // Header
+      doc.setFontSize(20);
+      doc.text("User Profile Report", 50, 18);
+
+      doc.setFontSize(12);
+      doc.text("MERN Authentication System", 50, 26);
+
+      // Divider
+      doc.line(10, 40, 200, 40);
+
+      // User Details
+      doc.setFontSize(14);
+      doc.text(`Name: ${user.name}`, 20, 60);
+      doc.text(`Email: ${user.email}`, 20, 75);
+
+      // Timestamp
+      doc.setFontSize(12);
+      doc.text(
+        `Generated At: ${new Date().toLocaleString()}`,
+        20,
+        95
+      );
+
+      // Footer
+      doc.line(10, 260, 200, 260);
+      doc.text("Generated using MERN Stack Application", 60, 270);
+
+      doc.save("user-profile.pdf");
+    };
   };
 
   if (!user) return <p>Loading...</p>;
@@ -63,6 +90,15 @@ const Dashboard = () => {
         <Typography>Email: {user.email}</Typography>
 
         <Box sx={{ marginTop: 3 }}>
+
+          <Button
+            variant="contained"
+            sx={{ marginRight: 2 }}
+            onClick={() => navigate("/form")}
+          >
+            Fill Form
+          </Button>
+
           <Button
             variant="contained"
             sx={{ marginRight: 2 }}
@@ -78,6 +114,7 @@ const Dashboard = () => {
           >
             Logout
           </Button>
+
         </Box>
       </Paper>
     </Container>
