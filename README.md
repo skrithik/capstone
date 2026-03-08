@@ -179,6 +179,21 @@ CLIENT_URL=http://localhost:5173
 
 ---
 
+## Form Input & PDF Generation
+
+The system includes a dynamic form interface that collects structured user data using different input types.
+
+### Supported Inputs
+- Textbox
+- Radio buttons
+- Date picker
+- Dropdown selection
+
+After submission, a PDF document is generated containing the entered information along with the current timestamp and a system header.
+
+The PDF generation is implemented using the **jsPDF** library in the frontend.
+
+---
 ## Future Improvements
 
 - Store JWT in httpOnly cookies
